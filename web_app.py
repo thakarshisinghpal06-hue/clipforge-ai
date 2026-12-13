@@ -349,7 +349,7 @@ if tier in ("Free", "Premium"):
     run_clicked = st.button("Generate Viral Shorts", type="primary", use_container_width=True)
 
     if run_clicked:
-        effective_key = user_api_key or os.environ.get("GEMINI_API_KEY", "")
+        effective_key = user_api_key or os.environ.get("GEMINI_API_KEY", "") or os.environ.get("GOOGLE_API_KEY", "")
         if not effective_key:
             st.error("No Gemini API key configured. Paste your free Gemini API key under the API Key tab in the top bar.")
             st.stop()
@@ -577,4 +577,5 @@ if st.session_state.generated_clips:
 
 
 render_ad_slot(tier)
+
 
