@@ -27,7 +27,7 @@ except Exception: pass
 
 st.set_page_config(
     page_title="ClipForge AI - Viral YouTube Shorts Generator",
-    page_icon="\U0001F3AC",
+    page_icon="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22/>",
     layout="wide", initial_sidebar_state="expanded",
 )
 
@@ -577,3 +577,4 @@ if st.session_state.generated_clips:
 
 
 render_ad_slot(tier)
+
