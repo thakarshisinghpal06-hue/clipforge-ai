@@ -1,4 +1,4 @@
-"""CLI entrypoint for the viral-clip-pipeline project.
+﻿"""CLI entrypoint for the viral-clip-pipeline project.
 
 Provides subcommands to run the automated video clipping pipeline,
 upload clips to YouTube Shorts or Instagram Reels, and generate
@@ -30,7 +30,7 @@ def parse_arguments() -> argparse.Namespace:
     """Configures and parses command-line arguments using argparse subcommands."""
     parser = argparse.ArgumentParser(
         prog="main.py",
-        description="🎬 Viral Clip Pipeline - Turn long YouTube videos into viral Shorts and Reels",
+        description="ðŸŽ¬ Viral Clip Pipeline - Turn long YouTube videos into viral Shorts and Reels",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
 
@@ -123,9 +123,9 @@ def _delete_file(path: Path, console: Console, label: str = "") -> None:
     try:
         if path.exists():
             path.unlink()
-            console.print(f"[dim]🗑  Deleted {label or path.name}[/dim]")
+            console.print(f"[dim]ðŸ—‘  Deleted {label or path.name}[/dim]")
     except OSError as exc:
-        console.print(f"[yellow]⚠ Could not delete {path.name}: {exc}[/yellow]")
+        console.print(f"[yellow]âš  Could not delete {path.name}: {exc}[/yellow]")
 
 
 def _cleanup_source_files(video_path: Path, output_dir: Path, video_id: str, console: Console) -> None:
@@ -138,7 +138,7 @@ def _cleanup_source_files(video_path: Path, output_dir: Path, video_id: str, con
       - Any file in output_dir whose stem matches the video_id (e.g. .m4a,
         .webm, .part, .ytdl temp files produced during muxing)
     """
-    console.print("\n[bold yellow]🧹 Cleaning up source files...[/bold yellow]")
+    console.print("\n[bold yellow]ðŸ§¹ Cleaning up source files...[/bold yellow]")
     removed: list[str] = []
 
     # Delete the primary downloaded file
@@ -154,7 +154,7 @@ def _cleanup_source_files(video_path: Path, output_dir: Path, video_id: str, con
 
     if removed:
         console.print(
-            f"[bold green]✓ Source cleanup complete:[/bold green] "
+            f"[bold green]âœ“ Source cleanup complete:[/bold green] "
             f"removed {len(removed)} file(s)."
         )
     else:
@@ -172,7 +172,7 @@ def _auto_upload_clips(
     YouTube Shorts and/or Instagram Reels right after rendering.
 
     Returns:
-        (youtube_ok, instagram_ok) — True if that platform was configured AND
+        (youtube_ok, instagram_ok) â€” True if that platform was configured AND
         all clips uploaded without error; False if skipped or any upload failed.
     """
     from uploaders.youtube_shorts import get_youtube_service, upload_short
@@ -185,7 +185,7 @@ def _auto_upload_clips(
 
     if not yt_configured and not ig_configured:
         console.print(
-            "\n[dim]ℹ  No upload credentials configured — skipping auto-upload. "
+            "\n[dim]â„¹  No upload credentials configured â€” skipping auto-upload. "
             "Set YouTube/Instagram keys in .env to enable.[/dim]"
         )
         return False, False
@@ -201,9 +201,9 @@ def _auto_upload_clips(
     yt_ok = False
     ig_ok = False
 
-    # ── YouTube Shorts ──────────────────────────────────────────────────────
+    # â”€â”€ YouTube Shorts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if yt_configured:
-        console.print("[bold cyan]  ▶ YouTube Shorts upload[/bold cyan]")
+        console.print("[bold cyan]  â–¶ YouTube Shorts upload[/bold cyan]")
         try:
             service = get_youtube_service(
                 client_id=cfg.youtube_client_id,
@@ -232,18 +232,18 @@ def _auto_upload_clips(
                 )
                 yt_id = response.get("id", "")
                 console.print(
-                    f"    [bold green]✓[/bold green] "
+                    f"    [bold green]âœ“[/bold green] "
                     f"https://youtube.com/shorts/{yt_id}"
                 )
             yt_ok = True
         except Exception as exc:
-            console.print(f"  [bold red]✗ YouTube upload failed:[/bold red] {exc}")
+            console.print(f"  [bold red]âœ— YouTube upload failed:[/bold red] {exc}")
     else:
-        console.print("  [dim]YouTube: credentials not configured — skipped.[/dim]")
+        console.print("  [dim]YouTube: credentials not configured â€” skipped.[/dim]")
 
-    # ── Instagram Reels ─────────────────────────────────────────────────────
+    # â”€â”€ Instagram Reels â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if ig_configured:
-        console.print("[bold magenta]  ▶ Instagram Reels upload[/bold magenta]")
+        console.print("[bold magenta]  â–¶ Instagram Reels upload[/bold magenta]")
         try:
             for item in generated_outputs:
                 clip_path = clips_dir / item["clip_file"]
@@ -265,20 +265,20 @@ def _auto_upload_clips(
                 )
                 published_id = result.get("id") or result.get("media_id", "?")
                 console.print(
-                    f"    [bold green]✓[/bold green] Published media ID: {published_id}"
+                    f"    [bold green]âœ“[/bold green] Published media ID: {published_id}"
                 )
             ig_ok = True
         except Exception as exc:
-            console.print(f"  [bold red]✗ Instagram upload failed:[/bold red] {exc}")
+            console.print(f"  [bold red]âœ— Instagram upload failed:[/bold red] {exc}")
     else:
-        console.print("  [dim]Instagram: credentials not configured — skipped.[/dim]")
+        console.print("  [dim]Instagram: credentials not configured â€” skipped.[/dim]")
 
     return yt_ok, ig_ok
 
 
 def _cleanup_clips(generated_outputs: list[dict], clips_dir: Path, console: Console) -> None:
     """Delete the rendered Short clips (mp4 + srt + json) after successful upload."""
-    console.print("\n[bold yellow]🧹 Cleaning up rendered clips (--cleanup-clips)...[/bold yellow]")
+    console.print("\n[bold yellow]ðŸ§¹ Cleaning up rendered clips (--cleanup-clips)...[/bold yellow]")
     removed = 0
     for item in generated_outputs:
         for key in ("clip_file", "srt_file", "json_file"):
@@ -286,7 +286,7 @@ def _cleanup_clips(generated_outputs: list[dict], clips_dir: Path, console: Cons
             if p.exists():
                 _delete_file(p, console)
                 removed += 1
-    console.print(f"[bold green]✓ Clips cleanup complete:[/bold green] removed {removed} file(s).")
+    console.print(f"[bold green]âœ“ Clips cleanup complete:[/bold green] removed {removed} file(s).")
 
 
 def handle_run(args: argparse.Namespace, console: Console) -> None:
@@ -309,7 +309,7 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
     # 2b. Print rich banner
     console.print(
         Panel.fit(
-            "[bold magenta]🎬 Viral Clip Pipeline[/bold magenta]\n"
+            "[bold magenta]ðŸŽ¬ Viral Clip Pipeline[/bold magenta]\n"
             "[cyan]Automated YouTube -> Transcribe -> AI Viral Moments -> 9:16 Crop -> Subtitles[/cyan]",
             border_style="magenta",
             padding=(1, 3),
@@ -332,14 +332,14 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
             f"[bold cyan]Title:[/bold cyan] {video_title}\n"
             f"[bold cyan]Video ID:[/bold cyan] {video_id}\n"
             f"[bold cyan]Duration:[/bold cyan] {duration_str} ({video_duration}s)",
-            title="[bold green]✓ Video Metadata[/bold green]",
+            title="[bold green]âœ“ Video Metadata[/bold green]",
             border_style="green",
             expand=False,
         )
     )
 
     video_path = download_video(args.youtube_url, cfg.output_dir)
-    console.print(f"[bold green]✓ Video downloaded to:[/bold green] {video_path}")
+    console.print(f"[bold green]âœ“ Video downloaded to:[/bold green] {video_path}")
 
     # 2d. Transcribe -> show word count
     console.print("\n[bold yellow]Step 2/5: Transcribing video with word-level timestamps...[/bold yellow]")
@@ -350,7 +350,7 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
         compute_type=cfg.whisper_compute_type,
     )
     word_count = len(words)
-    console.print(f"[bold green]✓ Transcription complete:[/bold green] {word_count} words transcribed.")
+    console.print(f"[bold green]âœ“ Transcription complete:[/bold green] {word_count} words transcribed.")
 
     # Save complete transcript to transcripts_dir
     transcript_file = cfg.transcripts_dir / f"{video_id}_transcript.json"
@@ -368,7 +368,7 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
     top_moments = moments[:_max_clips]
 
     moments_table = Table(
-        title="🎬 Top 3 Viral Moments Identified",
+        title="ðŸŽ¬ Top 3 Viral Moments Identified",
         header_style="bold magenta",
         border_style="magenta",
         show_header=True,
@@ -523,18 +523,18 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
 
             progress.advance(task_id)
 
-    # ── Step 5: Delete raw source video + yt-dlp temp/audio files ──────────
+    # â”€â”€ Step 5: Delete raw source video + yt-dlp temp/audio files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     console.print("\n[bold yellow]Step 5/5: Rendering complete.[/bold yellow]")
     _cleanup_source_files(video_path, cfg.output_dir, video_id, console)
-        if os.environ.get("PUBLIC_WEB_MODE") == "1":
-            for _tmp in cfg.clips_dir.glob(f"temp_crop_*_{video_id}.mp4"):
-                _tmp.unlink(missing_ok=True)
-            if "transcript_file" in locals() and transcript_file.exists():
-                transcript_file.unlink(missing_ok=True)
+      if os.environ.get("PUBLIC_WEB_MODE") == "1":
+          for _tmp in cfg.clips_dir.glob(f"temp_crop_*_{video_id}.mp4"):
+              _tmp.unlink(missing_ok=True)
+          if "transcript_file" in locals() and transcript_file.exists():
+              transcript_file.unlink(missing_ok=True)
 
     # 2g. Print a summary table of output files
     summary_table = Table(
-        title="🎬 Generated Viral Clips & Output Files",
+        title="ðŸŽ¬ Generated Viral Clips & Output Files",
         header_style="bold green",
         border_style="green",
         show_header=True,
@@ -558,9 +558,9 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
 
     console.print()
     console.print(summary_table)
-    console.print(f"\n[bold green]✓ All clips saved to:[/bold green] {cfg.clips_dir}\n")
+    console.print(f"\n[bold green]âœ“ All clips saved to:[/bold green] {cfg.clips_dir}\n")
 
-    # ── Step 6: Auto-upload if credentials are configured ──────────────────
+    # â”€â”€ Step 6: Auto-upload if credentials are configured â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if os.environ.get("PUBLIC_WEB_MODE") == "1":
         cfg.youtube_client_id = ""
         cfg.youtube_client_secret = ""
@@ -579,22 +579,22 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
         and (not bool(cfg.instagram_access_token and cfg.instagram_user_id) or ig_ok)
     )
 
-    # ── Step 7: --cleanup-clips (only after all uploads done) ───────────────
+    # â”€â”€ Step 7: --cleanup-clips (only after all uploads done) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     if cleanup_clips_after_upload:
         if not any_upload_attempted:
             console.print(
-                "\n[bold yellow]⚠ --cleanup-clips ignored:[/bold yellow] "
+                "\n[bold yellow]âš  --cleanup-clips ignored:[/bold yellow] "
                 "no upload credentials configured. Clips kept in place."
             )
         elif not all_uploads_succeeded:
             console.print(
-                "\n[bold yellow]⚠ --cleanup-clips skipped:[/bold yellow] "
+                "\n[bold yellow]âš  --cleanup-clips skipped:[/bold yellow] "
                 "one or more uploads failed. Clips kept for retry."
             )
         else:
             _cleanup_clips(generated_outputs, cfg.clips_dir, console)
 
-    console.print("\n[bold magenta]🎬 Pipeline complete![/bold magenta]\n")
+    console.print("\n[bold magenta]ðŸŽ¬ Pipeline complete![/bold magenta]\n")
 
 
 def handle_upload_youtube(args: argparse.Namespace, console: Console) -> None:
@@ -642,7 +642,7 @@ def handle_upload_youtube(args: argparse.Namespace, console: Console) -> None:
     shorts_url = f"https://youtube.com/shorts/{video_id}" if video_id else "N/A"
     console.print(
         Panel(
-            f"[bold green]✓ YouTube Short uploaded successfully![/bold green]\n\n"
+            f"[bold green]âœ“ YouTube Short uploaded successfully![/bold green]\n\n"
             f"[cyan]Video ID:[/cyan] {video_id}\n"
             f"[cyan]Shorts URL:[/cyan] {shorts_url}",
             title="[bold green]Upload Complete[/bold green]",
@@ -687,7 +687,7 @@ def handle_upload_instagram(args: argparse.Namespace, console: Console) -> None:
     published_id = result.get("id") or result.get("media_id", "N/A")
     console.print(
         Panel(
-            f"[bold green]✓ Instagram Reel uploaded successfully![/bold green]\n\n"
+            f"[bold green]âœ“ Instagram Reel uploaded successfully![/bold green]\n\n"
             f"[magenta]Published Media ID:[/magenta] {published_id}",
             title="[bold green]Upload Complete[/bold green]",
             border_style="green",
@@ -713,7 +713,7 @@ def handle_oauth_youtube(args: argparse.Namespace, console: Console) -> None:
 
     console.print(
         Panel.fit(
-            "[bold yellow]🎬 YouTube OAuth2 Authorization Flow[/bold yellow]\n"
+            "[bold yellow]ðŸŽ¬ YouTube OAuth2 Authorization Flow[/bold yellow]\n"
             "[dim]A local browser window will open to authorize access...[/dim]",
             border_style="yellow",
         )
