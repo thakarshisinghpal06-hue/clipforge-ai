@@ -93,10 +93,10 @@ def download_video(url: str, output_dir: Path) -> Path:
         ydl_opts["cookiefile"] = str(_cookie_path)
 
     _strategies = [
-        ("default (IPv4)", {"force_ipv4": True, "cachedir": False}),
-        ("web_safari HLS stream", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "best[height<=1080]/best", "extractor_args": {"youtube": {"player_client": ["web_safari"]}}}),
-        ("mweb + web_safari fallback", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "best[height<=720]/best", "extractor_args": {"youtube": {"player_client": ["mweb", "web_safari"]}}}),
-        ("any available format", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "best", "extractor_args": {"youtube": {"player_client": ["web_safari", "web"]}}}),
+        ("default + PO token", {"force_ipv4": True, "cachedir": False, "format": "bestvideo*+bestaudio/best"}),
+        ("tv_simply + web_safari", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "bestvideo*+bestaudio/best", "extractor_args": {"youtube": {"player_client": ["tv_simply", "web_safari"]}}}),
+        ("unrestricted client fallback", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "bv*+ba/b", "extractor_args": {"youtube": {"player_client": ["default", "-android", "-ios"]}}}),
+        ("any playable stream", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "b/bv*+ba"}),
     ]
 
     _last_exc = None
