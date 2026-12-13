@@ -7,3 +7,5 @@ requests
 razorpay
 
 google-genai
+
+ffmpeg-python
