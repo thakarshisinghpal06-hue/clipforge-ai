@@ -9,3 +9,17 @@ razorpay
 google-genai
 
 ffmpeg-python
+
+opencv-python-headless
+
+google-auth
+
+google-auth-oauthlib
+
+faster-whisper
+
+pillow
+
+tqdm
+
+google-api-python-client
