@@ -1,6 +1,6 @@
 streamlit
 python-dotenv
-yt-dlp
+yt-dlp[default]
 boto3
 rich
 requests
