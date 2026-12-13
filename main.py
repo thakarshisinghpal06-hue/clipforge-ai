@@ -526,11 +526,11 @@ def handle_run(args: argparse.Namespace, console: Console) -> None:
     # â”€â”€ Step 5: Delete raw source video + yt-dlp temp/audio files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     console.print("\n[bold yellow]Step 5/5: Rendering complete.[/bold yellow]")
     _cleanup_source_files(video_path, cfg.output_dir, video_id, console)
-      if os.environ.get("PUBLIC_WEB_MODE") == "1":
-          for _tmp in cfg.clips_dir.glob(f"temp_crop_*_{video_id}.mp4"):
-              _tmp.unlink(missing_ok=True)
-          if "transcript_file" in locals() and transcript_file.exists():
-              transcript_file.unlink(missing_ok=True)
+    if os.environ.get("PUBLIC_WEB_MODE") == "1":
+        for _tmp in cfg.clips_dir.glob(f"temp_crop_*_{video_id}.mp4"):
+            _tmp.unlink(missing_ok=True)
+        if "transcript_file" in locals() and transcript_file.exists():
+            transcript_file.unlink(missing_ok=True)
 
     # 2g. Print a summary table of output files
     summary_table = Table(
