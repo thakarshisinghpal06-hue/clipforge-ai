@@ -1,4 +1,4 @@
-import urllib.parse
+﻿import urllib.parse
 import hashlib
 import io
 import json
@@ -152,7 +152,7 @@ if active_nav == "How It Works":
         <div class="tekton-card">
             <div class="tekton-step">STAGE 02 // GEMINI SCORING</div>
             <h4>Retention Peak Detection</h4>
-            <p>Gemini evaluates narrative hooks, curiosity gaps, and punchlines to isolate standalone 30–60 second high-retention windows.</p>
+            <p>Gemini evaluates narrative hooks, curiosity gaps, and punchlines to isolate standalone 30â€“60 second high-retention windows.</p>
         </div>
         <div class="tekton-card">
             <div class="tekton-step">STAGE 03 // VISION CROP</div>
@@ -186,7 +186,7 @@ if active_nav == "API Key":
                     ur.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?key={_k}", timeout=6)
                     st.session_state.saved_byok = _k
                 except Exception:
-                    st.error("Invalid Gemini API key — verification failed.")
+                    st.error("Invalid Gemini API key â€” verification failed.")
                     st.stop()
                 st.rerun()
         with c_clear:
@@ -203,7 +203,7 @@ if active_nav == "Pricing":
         with st.container(border=True):
             st.markdown('<div class="tekton-step">TIER 01 // STARTER</div>', unsafe_allow_html=True)
             st.markdown("**Free Demo**")
-            st.markdown("### ₹0 / mo")
+            st.markdown("### â‚¹0 / mo")
             st.markdown("""
             <ul class="plan-feature-list">
                 <li>6 clips/day (9/day with BYOK)</li>
@@ -218,8 +218,8 @@ if active_nav == "Pricing":
         with st.container(border=True):
             st.markdown('<div class="tekton-step">TIER 02 // CREATOR</div>', unsafe_allow_html=True)
             st.markdown("**Premium**")
-            st.markdown(f"### ₹{PLAN_PRICES_INR['Premium']['standard']} / mo")
-            st.caption(f"BYOK Discount: ₹{PLAN_PRICES_INR['Premium']['byok']} / mo")
+            st.markdown(f"### â‚¹{PLAN_PRICES_INR['Premium']['standard']} / mo")
+            st.caption(f"BYOK Discount: â‚¹{PLAN_PRICES_INR['Premium']['byok']} / mo")
             st.markdown("""
             <ul class="plan-feature-list">
                 <li>Unlimited daily clip generation</li>
@@ -234,8 +234,8 @@ if active_nav == "Pricing":
         with st.container(border=True):
             st.markdown('<div class="tekton-step">TIER 03 // AUTOPILOT</div>', unsafe_allow_html=True)
             st.markdown("**Diamond**")
-            st.markdown(f"### ₹{PLAN_PRICES_INR['Diamond']['standard']} / mo")
-            st.caption(f"BYOK Discount: ₹{PLAN_PRICES_INR['Diamond']['byok']} / mo")
+            st.markdown(f"### â‚¹{PLAN_PRICES_INR['Diamond']['standard']} / mo")
+            st.caption(f"BYOK Discount: â‚¹{PLAN_PRICES_INR['Diamond']['byok']} / mo")
             st.markdown("""
             <ul class="plan-feature-list">
                 <li>Everything in Premium</li>
@@ -250,8 +250,8 @@ if active_nav == "Pricing":
         with st.container(border=True):
             st.markdown('<div class="tekton-step">TIER 04 // STUDIO</div>', unsafe_allow_html=True)
             st.markdown("**Legendary**")
-            st.markdown(f"### ₹{PLAN_PRICES_INR['Legendary']['standard']} / mo")
-            st.caption(f"BYOK Discount: ₹{PLAN_PRICES_INR['Legendary']['byok']} / mo")
+            st.markdown(f"### â‚¹{PLAN_PRICES_INR['Legendary']['standard']} / mo")
+            st.caption(f"BYOK Discount: â‚¹{PLAN_PRICES_INR['Legendary']['byok']} / mo")
             st.markdown("""
             <ul class="plan-feature-list">
                 <li>Everything in Diamond</li>
@@ -275,10 +275,10 @@ if active_nav == "Upgrade":
             selected_upgrade = st.selectbox("Select Plan", ["Premium", "Diamond", "Legendary"])
             up_price = PLAN_PRICES_INR[selected_upgrade]["byok" if has_byok else "standard"]
             if os.environ.get("RAZORPAY_KEY_ID", "").strip():
-                if st.button(f"Pay via Razorpay (₹{up_price})", type="primary", use_container_width=True):
+                if st.button(f"Pay via Razorpay (â‚¹{up_price})", type="primary", use_container_width=True):
                     pr = create_razorpay_payment_link(selected_upgrade, has_byok, os.environ.get("APP_BASE_URL", "http://localhost:8502").strip())
                     if pr.get("ok"):
-                        st.session_state.rzp_link, st.session_state.rzp_label = pr["short_url"], f"Complete Payment ₹{pr['amount_inr']} ->"
+                        st.session_state.rzp_link, st.session_state.rzp_label = pr["short_url"], f"Complete Payment â‚¹{pr['amount_inr']} ->"
                 if st.session_state.get("rzp_link"):
                     st.link_button(st.session_state.rzp_label, st.session_state.rzp_link, type="primary", use_container_width=True)
             upi_id = os.environ.get("UPI_ID", "").strip()
@@ -286,11 +286,11 @@ if active_nav == "Upgrade":
             gumroad_url = os.environ.get(f"GUMROAD_URL_{selected_upgrade.upper()}", "").strip()
             if upi_id:
                 upi_uri = f"upi://pay?pa={upi_id}&pn=ClipForge%20AI&am={up_price}&cu=INR&tn={urllib.parse.quote('ClipForge ' + selected_upgrade)}"
-                st.markdown(f"**Pay ₹{up_price} via UPI:**")
+                st.markdown(f"**Pay â‚¹{up_price} via UPI:**")
                 st.image(f"https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={urllib.parse.quote(upi_uri)}", width=155, caption=f"Scan with GPay / PhonePe ({upi_id})")
                 st.code(upi_id, language="text")
                 if support_contact:
-                    st.caption(f"Send screenshot/UTR to **{support_contact}** for your 30-day license key.")
+                    st.caption(f"Send screenshot/UTR to [{support_contact}](https://mail.google.com/mail/?view=cm&fs=1&to={support_contact}&su=License%20Key%20Request) for your 30-day license key."); st.code(support_contact, language=None)
             if gumroad_url:
                 st.link_button("Pay with Card / PayPal (Gumroad) ->", gumroad_url, type="primary", use_container_width=True)
     with col_act:
@@ -314,7 +314,7 @@ if active_nav == "Upgrade":
 
 # --- FREE DEMO STUDIO HEADER ---
 rem_clips = max(0, daily_limit - used_today)
-quota_badge = f"{rem_clips} / {daily_limit} Free Clips Left Today" if tier == "Free" else f"{tier} Plan • Unlimited Clips"
+quota_badge = f"{rem_clips} / {daily_limit} Free Clips Left Today" if tier == "Free" else f"{tier} Plan â€¢ Unlimited Clips"
 st.markdown(f'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;"><div><div class="tekton-eyebrow" style="margin-bottom:4px;"><span class="tekton-eyebrow-line"></span>Live 9:16 Clip Generator</div><h2 style="font-family:Space Grotesk,sans-serif;color:#F8FAFC;margin:0;">Free Demo Studio</h2></div><div style="font-family:JetBrains Mono,monospace;font-size:0.8rem;color:#F8FAFC;background:rgba(255,87,34,0.14);border:1px solid rgba(255,87,34,0.45);padding:6px 12px;border-radius:8px;">{quota_badge}</div></div>', unsafe_allow_html=True)
 
 # --- MAIN WORKSPACE ---
