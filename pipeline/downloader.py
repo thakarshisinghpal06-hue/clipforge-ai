@@ -94,9 +94,9 @@ def download_video(url: str, output_dir: Path) -> Path:
 
     _strategies = [
         ("default (IPv4)", {"force_ipv4": True, "cachedir": False}),
-        ("web_safari client", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "extractor_args": {"youtube": {"player_client": ["web_safari"]}}}),
-        ("tv + web_embedded clients", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "extractor_args": {"youtube": {"player_client": ["tv", "web_embedded"]}}}),
-        ("progressive 720p fallback", {"force_ipv4": True, "cachedir": False, "format": "best[height<=720]/best", "extractor_args": {"youtube": {"player_client": ["web_safari", "tv"]}}}),
+        ("web_safari HLS stream", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "best[height<=1080]/best", "extractor_args": {"youtube": {"player_client": ["web_safari"]}}}),
+        ("mweb + web_safari fallback", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "best[height<=720]/best", "extractor_args": {"youtube": {"player_client": ["mweb", "web_safari"]}}}),
+        ("any available format", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "best", "extractor_args": {"youtube": {"player_client": ["web_safari", "web"]}}}),
     ]
 
     _last_exc = None
