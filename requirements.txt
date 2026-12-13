@@ -1,0 +1,7 @@
+streamlit
+python-dotenv
+yt-dlp
+boto3
+rich
+requests
+razorpay
