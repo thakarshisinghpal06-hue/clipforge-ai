@@ -93,10 +93,9 @@ def download_video(url: str, output_dir: Path) -> Path:
         ydl_opts["cookiefile"] = str(_cookie_path)
 
     _strategies = [
-        ("default + PO token", {"force_ipv4": True, "cachedir": False, "format": "bestvideo*+bestaudio/best"}),
-        ("tv_simply + web_safari", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "bestvideo*+bestaudio/best", "extractor_args": {"youtube": {"player_client": ["tv_simply", "web_safari"]}}}),
-        ("unrestricted client fallback", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "bv*+ba/b", "extractor_args": {"youtube": {"player_client": ["default", "-android", "-ios"]}}}),
-        ("any playable stream", {"force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "b/bv*+ba"}),
+        ("android_vr (no cookies)", {"cookiefile": None, "force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "bv*+ba/b", "extractor_args": {"youtube": {"player_client": ["android_vr"]}}}),
+        ("tv + web_creator (no cookies)", {"cookiefile": None, "force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "bv*+ba/b", "extractor_args": {"youtube": {"player_client": ["tv", "web_creator"]}}}),
+        ("web_safari + tv_simply (no cookies)", {"cookiefile": None, "force_ipv4": True, "cachedir": False, "concurrent_fragment_downloads": 1, "format": "b/bv*+ba", "extractor_args": {"youtube": {"player_client": ["web_safari", "tv_simply"]}}}),
     ]
 
     _last_exc = None
