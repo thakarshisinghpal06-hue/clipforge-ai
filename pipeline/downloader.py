@@ -9,7 +9,61 @@ from rich.console import Console
 console = Console()
 
 
+from pathlib import Path
+import os, re, urllib.request, urllib.parse, json
+
+def _extract_youtube_id(url: str):
+    m = re.search(r'(?:v=|youtu\.be/|shorts/|embed/)([A-Za-z0-9_-]{11})', url)
+    return m.group(1) if m else None
+
+def _download_via_rapidapi(url: str, output_dir: Path):
+    api_key = os.environ.get("RAPIDAPI_KEY")
+    if not api_key:
+        try:
+            import streamlit as st
+            api_key = st.secrets.get("RAPIDAPI_KEY")
+        except Exception:
+            api_key = None
+    if not api_key:
+        return None
+    video_id = _extract_youtube_id(url)
+    if not video_id:
+        return None
+    try:
+        endpoint = f"https://cloud-api-hub-youtube-downloader.p.rapidapi.com/download?id={urllib.parse.quote(video_id)}&filter=audioandvideo&quality=lowest"
+        req = urllib.request.Request(endpoint, headers={
+            "x-rapidapi-host": "cloud-api-hub-youtube-downloader.p.rapidapi.com",
+            "x-rapidapi-key": str(api_key).strip(),
+            "User-Agent": "Mozilla/5.0",
+        })
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        dl_url = data.get("u") or data.get("url")
+        if not dl_url:
+            print(f"RapidAPI response missing 'u' field: {list(data.keys())}")
+            return None
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        out_path = output_dir / f"{video_id}.mp4"
+        dl_req = urllib.request.Request(dl_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(dl_req, timeout=120) as vresp, open(out_path, "wb") as f:
+            while True:
+                chunk = vresp.read(1024 * 256)
+                if not chunk:
+                    break
+                f.write(chunk)
+        if out_path.exists() and out_path.stat().st_size > 10000:
+            print(f"RapidAPI download succeeded: {out_path} ({out_path.stat().st_size} bytes)")
+            return out_path
+        return None
+    except Exception as e:
+        print(f"RapidAPI download failed, falling back to yt-dlp: {e}")
+        return None
 def download_video(url: str, output_dir: Path) -> Path:
+    _rapid_path = _download_via_rapidapi(url, output_dir)
+    if _rapid_path is not None:
+        return _rapid_path
+
     """
     Downloads the best available MP4 video from the given URL using yt-dlp.
 
